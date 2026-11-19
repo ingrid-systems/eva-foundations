@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "EVA Foundations van Ingrid Staal: de assistenten, de adviseurs en het systeemgereedschap van het EVA-systeem als plugin. Ook voor EVA HQ-klanten.",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -64,6 +64,25 @@
         "adviseur",
         "strategie",
         "ceo kompas"
+      ]
+    },
+    {
+      "name": "eva-tools",
+      "source": "./plugins/eva-tools",
+      "description": "Losse skills van het EVA-systeem die elke medewerker kan gebruiken. Nu: huisstijl (alles wat je visueel of opgemaakt laat maken on-brand, vanuit About Me/Huisstijl) en scrape (live content van Instagram, YouTube, LinkedIn en Facebook Ads ophalen via de Apify-koppeling).",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ingrid Staal"
+      },
+      "homepage": "https://e-va.nl",
+      "category": "productivity",
+      "tags": [
+        "eva foundations",
+        "eva hq",
+        "huisstijl",
+        "branding",
+        "scrape",
+        "apify"
       ]
     }
   ]

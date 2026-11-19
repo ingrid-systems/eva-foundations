@@ -1,0 +1,8 @@
+{
+  "name": "eva-tools",
+  "version": "1.0.0",
+  "description": "Losse skills van het EVA-systeem die elke medewerker kan gebruiken. Nu: huisstijl (alles wat je visueel of opgemaakt laat maken on-brand, vanuit About Me/Huisstijl) en scrape (live content van Instagram, YouTube, LinkedIn en Facebook Ads ophalen via de Apify-koppeling).",
+  "author": {
+    "name": "Ingrid Staal"
+  }
+}

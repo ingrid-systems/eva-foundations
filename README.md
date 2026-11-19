@@ -7,13 +7,14 @@ Deze repo is de plugin-marketplace voor EVA Foundations van Ingrid Staal. Ook EV
 | `eva-assistants` | De assistenten van het EVA-systeem. Nu: de MailBlue Assistant, die MailBlue (ActiveCampaign) voor je bedient via de koppelingen en zijn eigen structuurbestand `About Me/Systeem/mailblue.md` bijhoudt. |
 | `eva-adviseurs` | De adviseurs van het EVA-systeem. Nu: de Businesscoach, die meedenkt over je business op basis van je coachversies, je CEO Kompas en je persoonlijke aanvulling in About Me. |
 | `eva-system` | Gereedschap voor je eigen systeem. Nu: `project-opzet`, de skill waarmee je HR Manager een klus of een medewerker inricht: de werkmap, de functieomschrijving als paste-blok en de CLAUDE.md met vakregels. |
+| `eva-tools` | Losse skills die elke medewerker kan gebruiken. Nu: `huisstijl`, die alles wat je visueel of opgemaakt laat maken on-brand houdt vanuit `About Me/Huisstijl`, en `scrape`, die live content van Instagram, YouTube, LinkedIn en Facebook Ads ophaalt via de Apify-koppeling. |
 
 ## Installeren (Claude desktop-app of claude.ai)
 
 1. Open **Customize** in de linker sidebar en ga naar **Plugins**.
 2. Klik rechtsboven op **+ Add** en kies **Add marketplace**.
 3. Plak: `https://github.com/ingrid-systems/eva-foundations`
-4. Klik op **Install** bij de plugin die je nodig hebt (`eva-adviseurs`, `eva-assistants`, `eva-system`). Elke plugin installeer je apart; updates komen daarna vanzelf mee. Handmatig bijwerken: **+ Add** > **Manage marketplaces** > drie puntjes bij `eva-foundations` > **Check for updates**.
+4. Klik op **Install** bij de plugin die je nodig hebt (`eva-adviseurs`, `eva-assistants`, `eva-system`, `eva-tools`). Elke plugin installeer je apart; updates komen daarna vanzelf mee. Handmatig bijwerken: **+ Add** > **Manage marketplaces** > drie puntjes bij `eva-foundations` > **Check for updates**.
 
 ## Installeren (Claude Code)
 
@@ -22,6 +23,7 @@ Deze repo is de plugin-marketplace voor EVA Foundations van Ingrid Staal. Ook EV
 /plugin install eva-adviseurs@ingrid-staal-eva-foundations
 /plugin install eva-assistants@ingrid-staal-eva-foundations
 /plugin install eva-system@ingrid-staal-eva-foundations
+/plugin install eva-tools@ingrid-staal-eva-foundations
 ```
 
 ## Gebruiken
@@ -37,6 +39,10 @@ De Businesscoach werkt in een chat of project met je complete AI Library gekoppe
 Roep hem aan met @coach of vraag gewoon om advies over je business. Hij adviseert, schrijft geen content en past niets aan in je mappen.
 
 De project-opzet skill gebruik je in het project van je HR Manager, met je complete AI Library gekoppeld. Vraag "neem de [rol] aan" of "zet een nieuw project op"; de skill leest je algemene instructies (Instructions for Claude) en de Rolprofielen uit `Operations/Administratie/Resources/` en levert de functieomschrijving als paste-blok.
+
+De huisstijl-skill leest je huisstijl uit `About Me/Huisstijl/HUISSTIJL.md`. Bestaat dat bestand nog niet, vraag dan in het project About Me Edits "richt mijn huisstijl in". Daarna past de skill je huisstijl toe zodra je iets visueels of opgemaakts laat maken, of roep hem aan met @huisstijl.
+
+De scrape-skill werkt met de Apify-koppeling. Die zit niet in de plugin: je zet hem zelf aan bij je koppelingen. Plak daarna een link van Instagram, YouTube, LinkedIn of Facebook, of typ @scrape.
 
 ## Een update publiceren
 
