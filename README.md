@@ -6,8 +6,12 @@ Deze repo is de plugin-marketplace voor EVA Foundations van Ingrid Staal. Ook EV
 |---|---|
 | `eva-assistants` | De assistenten van het EVA-systeem. Nu: de MailBlue Assistant, die MailBlue (ActiveCampaign) voor je bedient via de koppelingen en zijn eigen structuurbestand `About Me/Systeem/mailblue.md` bijhoudt. |
 | `eva-adviseurs` | De adviseurs van het EVA-systeem. Nu: de Businesscoach, die meedenkt over je business op basis van je coachversies, je CEO Kompas en je persoonlijke aanvulling in About Me. |
-| `eva-system` | Gereedschap voor je eigen systeem. Nu: `project-opzet`, de skill waarmee je HR Manager een klus of een medewerker inricht: de werkmap, de functieomschrijving als paste-blok en de CLAUDE.md met vakregels. |
+| `eva-system` | Gereedschap voor je eigen systeem. Nu: `project-opzet`, de skill waarmee je HR Manager een klus of een medewerker inricht: de werkmap, de functieomschrijving als paste-blok en de CLAUDE.md met vakregels. En `systeem-review` (@review), de maandelijkse review van je AI Library door je HR Manager. |
 | `eva-tools` | Losse skills die elke medewerker kan gebruiken. Nu: `huisstijl`, die alles wat je visueel of opgemaakt laat maken on-brand houdt vanuit `About Me/Huisstijl`, en `scrape`, die live content van Instagram, YouTube, LinkedIn en Facebook Ads ophaalt via de Apify-koppeling. |
+
+## Standaardbestanden
+
+In `standaardbestanden/` staan de nieuwste versies van `HR-Manager-standaardregels.md` en `Rolprofielen.md`. Je hoeft ze niet zelf te downloaden: de maandelijkse review (`@review`) vergelijkt jouw kopie in `Operations/Administratie/Resources/` met deze versie en stelt voor om bij te werken.
 
 ## Installeren (Claude desktop-app of claude.ai)
 
@@ -43,6 +47,8 @@ De project-opzet skill gebruik je in het project van je HR Manager, met je compl
 De huisstijl-skill leest je huisstijl uit `About Me/Huisstijl/HUISSTIJL.md`. Bestaat dat bestand nog niet, vraag dan in het project About Me Edits "richt mijn huisstijl in". Daarna past de skill je huisstijl toe zodra je iets visueels of opgemaakts laat maken, of roep hem aan met @huisstijl.
 
 De scrape-skill werkt met de Apify-koppeling. Die zit niet in de plugin: je zet hem zelf aan bij je koppelingen. Plak daarna een link van Instagram, YouTube, LinkedIn of Facebook, of typ @scrape.
+
+De systeem-review draai je in het project van je HR Manager, met je complete AI Library gekoppeld. Typ @review, of zet hem als maandelijkse geplande taak. Hij vergelijkt je standaardbestanden met de nieuwste versie hierboven, meet je map, schrijft een rapport in `Operations/Administratie/Output/Systeem/` en ruimt pas op na jouw akkoord.
 
 ## Een update publiceren
 
