@@ -62,6 +62,9 @@ Standaardbestanden: [jouw versie] / [versie op GitHub]
 ### Blok C: verwijderen (akkoord per item)
 ### Blok D: beslissingen
 ### Blok E: zelf doen
+
+## 10. Afvinklijst
+[Per werkmap één regel met een vakje. Vink af zodra de werkmap klaar is.]
 ```
 
 ## Toon en lengte

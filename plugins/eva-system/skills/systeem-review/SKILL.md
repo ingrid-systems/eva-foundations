@@ -24,7 +24,7 @@ Draait de review als geplande taak, dan is er niemand om akkoord te geven. Doe d
 ## Stap 0: voorbereiden
 
 1. Lees `Operations/Administratie/Resources/HR-Manager-standaardregels.md` en `Rolprofielen.md`. Dat is de toetssteen. Ontbreken ze, meld dat en gebruik voor deze review de versie van GitHub (stap 1).
-2. Lees README.md en MEMORY.md van `Operations/Administratie/Output/Systeem/`, de werkmap van de HR Manager. Daar staan eerdere besluiten over de inrichting.
+2. Lees README.md en MEMORY.md van `Operations/Administratie/Output/Systeem/`, de werkmap van de HR Manager. Daar staan eerdere besluiten over de inrichting. Wat daar of als afwijking in een README al besloten is, vraag je niet opnieuw.
 3. Zoek daar het vorige rapport (`Systeem-review-*.md`, nieuwste datum). Bestaat het, dan begin je straks met wat er toen open bleef.
 
 ## Stap 1: versiecheck van de standaardbestanden
@@ -106,9 +106,11 @@ Alleen signaleren, nooit aanpassen: ontbreekt BRAND.md, is een Blueprint-map lee
 
 ## Stap 4: rapport
 
-Schrijf het rapport volgens `references/rapport-sjabloon.md` als `Systeem-review-JJJJ-MM-DD.md` in `Operations/Administratie/Output/Systeem/` en werk de README van die map bij. Geef daarna in de chat de stand in één oogopslag en de blokken in het kort, en vraag welke blokken je nu mag uitvoeren. Begin niet ongevraagd met opruimen.
+Schrijf het rapport volgens `references/rapport-sjabloon.md` als `Systeem-review-JJJJ-MM-DD.md` in `Operations/Administratie/Output/Systeem/` en werk de README van die map bij. Geef daarna in de chat de stand in één oogopslag en de blokken in het kort. Begin niet ongevraagd met opruimen.
 
 ## Stap 5: opruimen, blok voor blok
+
+Na het rapport stop je. Het rapport heeft een afvinklijst per werkmap, en die werk je bij zodra een werkmap klaar is. Elke ronde begint in een nieuwe chat en leest alleen de afvinklijst en het deel van het rapport dat hij nodig heeft.
 
 Voer alleen uit wat de eigenaar aanwijst, in deze volgorde:
 
@@ -127,7 +129,7 @@ Verplaats altijd via Claude, niet zelf in Finder of Verkenner: dan gaat de READM
 
 ## Stap 6: afsluiten
 
-1. Eén regel in de MEMORY.md van `Operations/Administratie/Output/Systeem/`: datum, aantal bevindingen, aantal afgehandeld, wat open staat.
+1. Wat in de review besloten wordt, zet je in de MEMORY van de HR Manager, of als afwijking in de README van de map waar het over gaat. Verhuist er kennis naar een ander bestand, dan stel je een verwijzing voor op een plek die altijd gelezen wordt. Wat daar al besloten is, vraag je niet opnieuw. Het rapport is het verslag; in de MEMORY komt geen verslag.
 2. Meld in de chat wat open blijft. Staat de review nog niet als maandelijkse geplande taak, stel dat dan voor.
 
 ## Wat deze skill niet doet
