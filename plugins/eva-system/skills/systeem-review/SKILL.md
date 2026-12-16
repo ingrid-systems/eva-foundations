@@ -21,12 +21,13 @@ Draait de review als geplande taak, dan is er niemand om akkoord te geven. Doe d
 - Elke actie die bestanden toevoegt, verplaatst of hernoemt, eindigt met een bijgewerkte README van de betrokken map. Wijst een MEMORY.md of een skill naar het oude pad, dan werk je dat pad ook bij.
 - Vangnet: wat de review niet direct weggooit, gaat naar een map `_backup review JJJJ-MM-DD` in de werkmap, met de datum van vandaag. Ook de oude versie van een MEMORY of README die je inkort of uitsplitst, gaat daarheen. Elke review begint met de backupmappen die ouder zijn dan 28 dagen: leg ze in één lijst voor en verwijder ze na akkoord. Lukt verwijderen niet, dan leegt de eigenaar ze zelf.
 - Nederlands, kort en feitelijk, zonder em-dashes. Noem altijd de concrete map- of bestandsnaam.
+- Elke chat van de review eindigt met wat nog open blijft, in een korte lijst, en de zin: "Start een nieuwe chat bij je HR Manager en typ @review verder." Ook als je alleen hebt gemeten.
 
 ## Stap 0: voorbereiden
 
 1. Lees `Operations/Administratie/Resources/HR-Manager-standaardregels.md` en `Rolprofielen.md`. Dat is de toetssteen. Ontbreken ze, meld dat en gebruik voor deze review de versie van GitHub (stap 1).
 2. Lees README.md en MEMORY.md van `Operations/Administratie/Output/Systeem/`, de werkmap van de HR Manager. Daar staan eerdere besluiten over de inrichting. Wat daar of als afwijking in een README al besloten is, vraag je niet opnieuw.
-3. Zoek daar het vorige rapport (`Systeem-review-*.md`, nieuwste datum). Bestaat het, dan begin je straks met wat er toen open bleef.
+3. Zoek daar het vorige rapport (`Systeem-review-*.md`, nieuwste datum). Is het jonger dan 28 dagen en staat er op de afvinklijst nog iets open, dan start je geen nieuwe review: je gaat verder met de eerste werkmap die niet is afgevinkt. Is het ouder, dan begin je met wat er toen open bleef.
 
 ## Stap 1: versiecheck van de standaardbestanden
 
@@ -111,7 +112,7 @@ Schrijf het rapport volgens `references/rapport-sjabloon.md` als `Systeem-review
 
 ## Stap 5: opruimen, blok voor blok
 
-Na het rapport stop je. Het rapport heeft een afvinklijst per werkmap, en die werk je bij zodra een werkmap klaar is. Elke ronde begint in een nieuwe chat en leest alleen de afvinklijst en het deel van het rapport dat hij nodig heeft. Sluit elke chat af met: "Start een nieuwe chat bij je HR Manager en typ @review verder." Begint een chat met @review verder, lees dan het nieuwste rapport en ga door met de eerste werkmap die niet is afgevinkt.
+Na het rapport stop je. Het rapport heeft een afvinklijst per werkmap, en die werk je bij zodra een werkmap klaar is. Elke ronde begint in een nieuwe chat en leest alleen de afvinklijst en het deel van het rapport dat hij nodig heeft. Begint een chat met @review verder, lees dan het nieuwste rapport en ga door met de eerste werkmap die niet is afgevinkt.
 
 Voer alleen uit wat de eigenaar aanwijst, in deze volgorde:
 
