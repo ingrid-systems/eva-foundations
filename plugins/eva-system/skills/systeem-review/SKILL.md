@@ -110,7 +110,7 @@ Schrijf het rapport volgens `references/rapport-sjabloon.md` als `Systeem-review
 
 ## Stap 5: opruimen, blok voor blok
 
-Na het rapport stop je. Het rapport heeft een afvinklijst per werkmap, en die werk je bij zodra een werkmap klaar is. Elke ronde begint in een nieuwe chat en leest alleen de afvinklijst en het deel van het rapport dat hij nodig heeft.
+Na het rapport stop je. Het rapport heeft een afvinklijst per werkmap, en die werk je bij zodra een werkmap klaar is. Elke ronde begint in een nieuwe chat en leest alleen de afvinklijst en het deel van het rapport dat hij nodig heeft. Sluit elke chat af met: "Start een nieuwe chat bij je HR Manager en typ @review verder." Begint een chat met @review verder, lees dan het nieuwste rapport en ga door met de eerste werkmap die niet is afgevinkt.
 
 Voer alleen uit wat de eigenaar aanwijst, in deze volgorde:
 
