@@ -19,6 +19,7 @@ Draait de review als geplande taak, dan is er niemand om akkoord te geven. Doe d
 - Een opgeschreven afwijking is een afspraak. Staat in de README van een map waarom iets anders is ingericht, dan meld je het niet als fout. Zo stelt niet elke review dezelfde bewuste keuze opnieuw ter discussie.
 - Je delegatiegrenzen gelden. Verplaatsen en hernoemen: eerst laten zien wat, en wachten. Verwijderen: per item. Een bestand van iemand anders wijzigen: alleen op uitdrukkelijke opdracht. Resources is bronmateriaal van de eigenaar: daar verander je niets zonder dat hij erom vraagt.
 - Elke actie die bestanden toevoegt, verplaatst of hernoemt, eindigt met een bijgewerkte README van de betrokken map. Wijst een MEMORY.md of een skill naar het oude pad, dan werk je dat pad ook bij.
+- Vangnet: wat de review niet direct weggooit, gaat naar een map `_backup review JJJJ-MM-DD` in de werkmap, met de datum van vandaag. Ook de oude versie van een MEMORY of README die je inkort of uitsplitst, gaat daarheen. Elke review begint met de backupmappen die ouder zijn dan 28 dagen: leg ze in één lijst voor en verwijder ze na akkoord. Lukt verwijderen niet, dan leegt de eigenaar ze zelf.
 - Nederlands, kort en feitelijk, zonder em-dashes. Noem altijd de concrete map- of bestandsnaam.
 
 ## Stap 0: voorbereiden
@@ -50,9 +51,9 @@ Het script `scripts/inventaris.py` staat naast deze SKILL.md. Kopieer het naar e
 python3 inventaris.py "/pad/naar/AI Library" --json /tmp/systeem-review.json
 ```
 
-Opties: `--maand 30` (dagen waarna een bestand in Output of een voorstel of open punt in een MEMORY wordt voorgelegd), `--stil 60` (dagen waarna een project stil heet), `--memory-regels 40`, `--readme-kb 15`, `--patroon 3` (minimaal aantal bestanden voor een submapvoorstel).
+Opties: `--maand 30` (dagen waarna een bestand in Output of een voorstel of open punt in een MEMORY wordt voorgelegd), `--stil 60` (dagen waarna een project stil heet), `--memory-regels 40`, `--readme-kb 15`, `--patroon 3` (minimaal aantal bestanden voor een submapvoorstel), `--backup 28` (dagen waarna een backupmap weg mag).
 
-Het script levert per werkmap: README, MEMORY, CLAUDE.md, Output, Resources, beheerder-regel, losse bestanden in de root, eigen submappen, regels in MEMORY, grootte van README, oude losse bestanden in Output en patronen in bestandsnamen. Daarnaast voor de hele map: mappen die niet in de structuur horen (zoals `Claude outputs`), dubbele bestanden, `_to_delete`-mappen, AGENTS.md, Operations/Team, About Me en Bronarchief.
+Het script levert per werkmap: README, MEMORY, CLAUDE.md, Output, Resources, beheerder-regel, losse bestanden in de root, eigen submappen, regels in MEMORY, grootte van README, oude losse bestanden in Output en patronen in bestandsnamen. Daarnaast voor de hele map: mappen die niet in de structuur horen (zoals `Claude outputs`), dubbele bestanden, `_to_delete`-mappen, backupmappen met hun leeftijd, AGENTS.md, Operations/Team, About Me en Bronarchief.
 
 Geen Python beschikbaar: doe het met mapoverzichten, houd dezelfde punten aan en zeg in het rapport dat het handmatig is gedaan.
 
@@ -62,9 +63,9 @@ Loop de uitkomst langs de standaardregels en langs de afwijkingen in de README's
 
 **Structuur** (standaardregels sectie 2 en 3)
 - De root van de AI Library bevat alleen de hoofdmappen. Losse bestanden en onbekende mappen zijn een bevinding.
-- `Claude outputs` maakt de app zelf aan; die map hoort nergens. Per bestand: staat dezelfde inhoud elders, dan gaat het naar `_to_delete`. Is het uniek, dan stel je de werkmap voor waar het thuishoort, op basis van naam en inhoud. Bij twijfel vraag je het.
+- `Claude outputs` maakt de app zelf aan; die map hoort nergens. Per bestand: staat dezelfde inhoud elders, dan gaat het naar de backupmap. Is het uniek, dan stel je de werkmap voor waar het thuishoort, op basis van naam en inhoud. Bij twijfel vraag je het.
 - Een map die zelf een About Me bevat (een test of kopie van de hele structuur) verwart elke review: voorstel om te archiveren of weg te halen.
-- Dubbele bestanden met `(1)`, `kopie`, `copy` of `-1` in de naam: is de inhoud gelijk aan het origineel, dan is het een kandidaat voor `_to_delete`. Is hij anders, dan vraag je welke blijft.
+- Dubbele bestanden met `(1)`, `kopie`, `copy` of `-1` in de naam: is de inhoud gelijk aan het origineel, dan is het een kandidaat voor de backupmap. Is hij anders, dan vraag je welke blijft.
 
 **Werkmappen** (sectie 3 en 4)
 - Output, Resources, README.md en MEMORY.md waar de standaardregels ze vragen. Geen Output en Resources onder Aanbod, About Me en Bronarchief, tenzij de README het als afwijking noemt.
@@ -83,7 +84,7 @@ MEMORY.md bevat alleen wat een volgende sessie moet weten: bovenaan besluiten en
 **Output leegmaken**
 Elk los bestand in de Output van een werkmap dat langer dan een maand niet is gewijzigd, komt op de lijst, in drie groepen:
 1. Af en blijvend: naar de vaste plek. Dat is een submap in dezelfde werkmap (zoals `Je team aannemen`), een eigen map met een vaste functie (zoals `Klanten/`), of de programmamap onder Aanbod als het definitief lesmateriaal is. Twijfel je of iets definitief is, vraag het.
-2. Tussenversie of hulpbestand: naar `_to_delete` in dezelfde werkmap.
+2. Tussenversie of hulpbestand: naar de backupmap in dezelfde werkmap.
 3. Nog lopend: blijft staan.
 Submappen in Output zijn al een vaste plek; die laat je met rust. Archiefprojecten sla je over.
 
@@ -119,11 +120,11 @@ Voer alleen uit wat de eigenaar aanwijst, in deze volgorde:
 **Blok B, verplaatsen en nieuwe submappen.** Per groep, met de bestanden bij naam: Output leegmaken (groep 1 en 2), nieuwe submappen aanmaken en vullen, losse rootbestanden naar Output of Resources, `Claude outputs` leeghalen, projecten naar `Projecten/Archief`. Na elke verplaatsing de README van de bron- en doelmap bijwerken, en paden in MEMORY.md of skills die naar het bestand wezen.
 Archiveren gaat zo: eerst de MEMORY.md van het project aanvullen met besluiten en lessen, dan in de README één regel "Gearchiveerd op [datum], reden: [...]", dan verplaatsen.
 
-**Blok C, verwijderen.** Per item: noem het exacte pad, wacht op akkoord, verwijder alleen dat item. Kun je niet verwijderen, zet het in `_to_delete/` in dezelfde werkmap en zet het op de lijst voor blok E.
+**Blok C, verwijderen.** Per item: noem het exacte pad, wacht op akkoord, verwijder alleen dat item. Kun je niet verwijderen, zet het in de backupmap en zet het op de lijst voor blok E.
 
 **Blok D, beslissingen.** Vragen, geen acties: de nieuwe versie van de standaardbestanden overnemen, archiefkandidaten met twijfel, twee regels die elkaar tegenspreken, een map die er staat zonder dat iemand weet waarom. Eén voor één. Een besluit dat afwijkt van de standaard, schrijf je in de README van de map waar het geldt, zodat de volgende review het kent.
 
-**Blok E, zelf doen.** `_to_delete`-mappen legen in Finder of Verkenner, projectinstructies per medewerker nalopen. Een korte checklist met de exacte paden en projectnamen.
+**Blok E, zelf doen.** Backupmappen en `_to_delete`-mappen legen in Finder of Verkenner, projectinstructies per medewerker nalopen. Een korte checklist met de exacte paden en projectnamen.
 
 Verplaats altijd via Claude, niet zelf in Finder of Verkenner: dan gaat de README mee.
 
