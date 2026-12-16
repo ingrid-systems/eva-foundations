@@ -4,7 +4,7 @@ Inventarisatie van een AI Library volgens de EVA-structuur.
 
 Gebruik:
     python3 inventaris.py "/pad/naar/AI Library" [--json uit.json]
-        [--maand 30] [--stil 60] [--memory-regels 40] [--readme-kb 15] [--patroon 3]
+        [--maand 30] [--stil 60] [--memory-regels 40] [--readme-kb 15] [--patroon 3] [--backup 28]
 
 Het script meet en oordeelt niet. De weging tegen HR-Manager-standaardregels.md
 en de afwijkingen die in README's staan, doet Claude.
@@ -21,6 +21,7 @@ Wat het meet:
 - mappen die niet in de structuur horen (zoals 'Claude outputs'), dubbele bestanden
   (-1, (1), kopie, copy) met of zonder origineel, _to_delete-mappen
 - AGENTS.md in de root en Operations/Team, About Me/Review/ als die bestaat
+- backupmappen van de review ('_backup review JJJJ-MM-DD') en hun leeftijd
 """
 import os, sys, json, time, argparse, re, hashlib
 from collections import defaultdict
@@ -38,6 +39,7 @@ STOPWOORDEN = {"de", "het", "een", "en", "van", "voor", "met", "in", "op", "the"
                "v1", "v2", "v3", "final", "def", "definitief", "concept", "nieuw", "new", "versie", "kopie", "copy"}
 DUBBEL_ZEKER = re.compile(r"(\s?\(\d+\)|[\s_-]kopie(\s\d+)?|[\s_-]copy(\s\d+)?)$", re.I)
 DUBBEL_MISSCHIEN = re.compile(r"(?<=[A-Za-z])-\d$")
+BACKUP_RE = re.compile(r"^_backup review (\d{4}-\d{2}-\d{2})$", re.I)
 DATUM_RE = re.compile(r"\d{4}[-_]?\d{2}[-_]?\d{2}|\d{1,2}[-_]\d{1,2}[-_]\d{2,4}")
 
 
@@ -111,6 +113,7 @@ class Inventaris:
             "vreemde_mappen": [],
             "dubbele_bestanden": [],
             "to_delete": [],
+            "backups": [],
             "team": None,
             "claude_md": [],
         }
@@ -132,6 +135,13 @@ class Inventaris:
                     self.r["vreemde_mappen"].append({"pad": self.rel(p), "bestanden": [self.rel(f) for f, _ in fl]})
                 if d.lower() in TO_DELETE:
                     self.r["to_delete"].append({"pad": self.rel(p), "aantal": len(bestanden(p))})
+                mb = BACKUP_RE.match(d)
+                if mb:
+                    try:
+                        leeftijd = round((self.nu - time.mktime(time.strptime(mb.group(1), "%Y-%m-%d"))) / 86400)
+                    except ValueError:
+                        leeftijd = None
+                    self.r["backups"].append({"pad": self.rel(p), "aantal": len(bestanden(p)), "dagen": leeftijd})
             for f in fn:
                 if not zichtbaar(f):
                     continue
@@ -262,7 +272,8 @@ class Inventaris:
             "Output": "Output" in inhoud,
             "Resources": "Resources" in inhoud,
             "losse_rootbestanden": [x for x in inhoud if os.path.isfile(os.path.join(pad, x)) and x not in META],
-            "eigen_submappen": [x for x in inhoud if os.path.isdir(os.path.join(pad, x)) and x not in ("Output", "Resources")],
+            "eigen_submappen": [x for x in inhoud if os.path.isdir(os.path.join(pad, x)) and x not in ("Output", "Resources")
+                                and x.lower() not in TO_DELETE and not BACKUP_RE.match(x)],
             "bestanden": len(fl),
             "dagen_sinds_wijziging": self.dagen(nieuwste) if nieuwste else None,
         }
@@ -506,6 +517,9 @@ class Inventaris:
             for d in r["dubbele_bestanden"][:25]:
                 print(f"  {d['pad']}  origineel ernaast: {'ja' if d['origineel_in_zelfde_map'] else 'nee'}"
                       f"{', zelfde inhoud' if d['zelfde_inhoud_als_origineel'] else ''}")
+        oude_backups = [b for b in r["backups"] if (b["dagen"] or 0) >= a.backup]
+        if oude_backups:
+            print(f"\nBackupmappen ouder dan {a.backup} dagen: {[(b['pad'], b['aantal']) for b in oude_backups]}")
         if r["to_delete"]:
             print(f"\n_to_delete-mappen: {[(t['pad'], t['aantal']) for t in r['to_delete']]}")
         print(f"\nCLAUDE.md-bestanden: {len(r['claude_md'])}")
@@ -520,6 +534,7 @@ def main():
     ap.add_argument("--memory-regels", type=int, default=40)
     ap.add_argument("--readme-kb", type=float, default=15)
     ap.add_argument("--patroon", type=int, default=3, help="minimaal aantal bestanden voor een patroon")
+    ap.add_argument("--backup", type=int, default=28, help="dagen waarna een backupmap van de review weg mag")
     a = ap.parse_args()
     if not os.path.isdir(a.root):
         sys.exit(f"Map niet gevonden: {a.root}")
