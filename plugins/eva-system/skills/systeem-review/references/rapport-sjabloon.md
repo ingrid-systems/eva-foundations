@@ -53,7 +53,7 @@ Standaardbestanden: [jouw versie] / [versie op GitHub]
 [Per voorstel: werkmap, voorgestelde map, welke bestanden erin gaan, één zin waarom.]
 
 ## 8. Niet op schijf te zien
-[Checklist: projectinstructies per medewerker nalopen. Plus de verschillen tussen Instructions for Claude en AGENTS.md, als die er is.]
+[De verschillen tussen Instructions for Claude en AGENTS.md, als die er is. Projectinstructies per medewerker nalopen staat met (zelf doen) op de afvinklijst.]
 
 ## 9. Voorgestelde acties
 
@@ -61,10 +61,9 @@ Standaardbestanden: [jouw versie] / [versie op GitHub]
 ### Blok B: verplaatsen en nieuwe submappen (akkoord per groep)
 ### Blok C: verwijderen (akkoord per item)
 ### Blok D: beslissingen
-### Blok E: zelf doen
 
 ## 10. Afvinklijst
-[Per werkmap één regel met een vakje. Vink af zodra de werkmap klaar is.]
+[Per werkmap één regel met een vakje. Vink af zodra de werkmap klaar is. Wat de eigenaar zelf moet doen staat als eigen regel met (zelf doen) bij de werkmap waar het hoort, en wordt afgevinkt zodra in de map te zien is dat het gedaan is; projectinstructies nalopen op het woord van de eigenaar.]
 ```
 
 ## Toon en lengte

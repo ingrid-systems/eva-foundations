@@ -1,6 +1,6 @@
 {
   "name": "eva-system",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Gereedschap voor je eigen EVA-systeem. Nu: project-opzet, de skill waarmee je HR Manager een klus of een medewerker inricht (werkmap, functieomschrijving als paste-blok, CLAUDE.md), en systeem-review, de maandelijkse review van je AI Library (@review).",
   "author": {
     "name": "Ingrid Staal"

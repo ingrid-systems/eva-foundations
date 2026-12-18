@@ -101,7 +101,7 @@ Een project in `Projecten/Actueel` dat langer dan 60 dagen stil ligt, is een arc
 
 **Instructies**
 - Staat er een AGENTS.md in de root, leg dan je geladen Instructions for Claude ernaast en laat de verschillen zien. Bijwerken gebeurt in blok A, na akkoord.
-- De projectinstructies van de andere medewerkers staan niet op schijf. Die zie je niet; zet ze als checklist in blok E.
+- De projectinstructies van de andere medewerkers staan niet op schijf. Die zie je niet; zet ze met (zelf doen) op de afvinklijst.
 
 **About Me**
 Alleen signaleren, nooit aanpassen: ontbreekt BRAND.md, is een Blueprint-map leeg. Bestaat `About Me/Review/`, noem dan hoeveel paren nog verwerkt moeten worden; een lege map betekent dat alles verwerkt is.
@@ -121,11 +121,11 @@ Voer alleen uit wat de eigenaar aanwijst, in deze volgorde:
 **Blok B, verplaatsen en nieuwe submappen.** Per groep, met de bestanden bij naam: Output leegmaken (groep 1 en 2), nieuwe submappen aanmaken en vullen, losse rootbestanden naar Output of Resources, `Claude outputs` leeghalen, projecten naar `Projecten/Archief`. Na elke verplaatsing de README van de bron- en doelmap bijwerken, en paden in MEMORY.md of skills die naar het bestand wezen.
 Archiveren gaat zo: eerst de MEMORY.md van het project aanvullen met besluiten en lessen, dan in de README één regel "Gearchiveerd op [datum], reden: [...]", dan verplaatsen.
 
-**Blok C, verwijderen.** Per item: noem het exacte pad, wacht op akkoord, verwijder alleen dat item. Kun je niet verwijderen, zet het in de backupmap en zet het op de lijst voor blok E.
+**Blok C, verwijderen.** Per item: noem het exacte pad, wacht op akkoord, verwijder alleen dat item. Kun je niet verwijderen, zet het in de backupmap en zet het met (zelf doen) op de afvinklijst.
 
 **Blok D, beslissingen.** Vragen, geen acties: de nieuwe versie van de standaardbestanden overnemen, archiefkandidaten met twijfel, twee regels die elkaar tegenspreken, een map die er staat zonder dat iemand weet waarom. Eén voor één. Een besluit dat afwijkt van de standaard, schrijf je in de README van de map waar het geldt, zodat de volgende review het kent.
 
-**Blok E, zelf doen.** Backupmappen en `_to_delete`-mappen legen in Finder of Verkenner, projectinstructies per medewerker nalopen. Een korte checklist met de exacte paden en projectnamen.
+Wat de eigenaar zelf moet doen (een map legen die je niet kunt verwijderen, projectinstructies nalopen) zet je met (zelf doen) op de afvinklijst, bij de werkmap waar het hoort, met het exacte pad of de projectnaam. Zo'n regel vink je af zodra je in de map ziet dat het gedaan is. Alleen projectinstructies nalopen vink je af als de eigenaar zegt dat het gedaan is, want die staan niet op schijf.
 
 Verplaats altijd via Claude, niet zelf in Finder of Verkenner: dan gaat de README mee.
 
